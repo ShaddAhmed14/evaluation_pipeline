@@ -207,7 +207,7 @@ class VideoBasedEvaluator:
                 ious.append(iou)  # best iou per reference_segments segment (candidates sorted desc)
 
         hits = sum(1 for i in reference_segments_to_comparison_segments if self.compute_iou(reference_segments[i], comparison_segments[reference_segments_to_comparison_segments[i][0]]) >= iou_threshold)
-        misses = len(reference_segments) - hits
+        misses = len(reference_segments) - len(matched_reference_segments)
 
         fp_count = len(comparison_segments) - len(matched_comparison_segments)
 
